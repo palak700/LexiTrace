@@ -1,5 +1,6 @@
 import {TokenExplanation} from '../components/TokenExplanation';
 import {AdminLogs} from '../components/AdminLogs';
+import {ResearchPanel} from '../components/ResearchPanel';
 import {AnalysisHistory, HistoryConsent, SavedResultActions} from '../components/AnalysisHistory';
 import {AnalysisLimits, AnalysisWarnings, MIN_ANALYSIS_WORDS, UNCERTAIN_CONFIDENCE} from '../components/AnalysisGuidance';
 import {EvidencePanel} from '../components/EvidencePanel';
@@ -101,6 +102,7 @@ export function Dashboard({user,onSignedOut}:{user:User;onSignedOut:()=>void}) {
         </section>}
         <AnalysisHistory refreshKey={historyKey} onSignedOut={onSignedOut}/>
         {user.role==='admin'&&<AdminLogs refreshKey={historyKey} onSignedOut={onSignedOut}/>}
+        {user.role==='admin'&&<ResearchPanel text={text}/>}
         <footer className="dashboard-footer">LexiTrace <span>AI detection is probabilistic, not proof of authorship.</span></footer>
       </main>
     </div>
